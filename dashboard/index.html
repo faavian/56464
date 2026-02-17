@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Development Data</title>
+    <!-- Fonts: Standard Scientific/OWID Style -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="lib/plotly.js"></script>
+    <!-- Simple Chatbot Icons (optional, using text for now) -->
+</head>
+
+<body>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-container">
+        <div class="stars"></div>
+        <div class="landing-content">
+            <h1>Global Quality of Life</h1>
+            <p class="subtitle">An Interactive Journey Through Human Development (1990–2023)</p>
+            <p class="description">
+                Explore the relationships between wealth, health, and education across the globe.
+                Our sophisticated AI-assisted dashboard allows you to visualize trends, compare nations,
+                and uncover deep insights into the factors that shape our world.
+            </p>
+            <div class="landing-buttons">
+                <button id="storyBtn" class="btn-primary">Start Guided Tour 🎬</button>
+                <button id="enterBtn" class="btn-secondary">Explore Freely 🔍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Overlay (Hidden by default) -->
+    <div id="story-overlay" class="story-overlay hidden">
+        <div class="story-content">
+            <div class="story-header">
+                <h2 id="story-title">Chapter Title</h2>
+                <div class="story-progress" id="story-progress">1 / 5</div>
+            </div>
+            <p id="story-text">Narrative text goes here...</p>
+            <div class="story-controls">
+                <button id="story-prev" class="btn-story">← Prev</button>
+                <button id="story-next" class="btn-story">Next →</button>
+                <button id="story-exit" class="btn-text">Exit Story</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Initially Hidden) -->
+    <div id="dashboard-app" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="branding">
+                <button id="backBtn" class="btn-text">← Back</button>
+                <h2>Our World in Data</h2>
+                <p>Interactive Quality of Life Analysis</p>
+            </header>
+
+            <!-- Playback Control -->
+            <div class="control-block">
+                <div class="timeline-row">
+                    <button id="playBtn" class="btn-play">▶</button>
+                    <div class="slider-wrap">
+                        <label>Year: <strong id="yearVal">2020</strong></label>
+                        <input type="range" id="yearSlider" class="slider">
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Chart Config -->
+            <div class="control-block">
+                <label>Chart Type</label>
+                <select id="chartTypeSelect" class="dropdown highlight">
+                    <option value="scatter" selected>Scatter Plot (Correlation)</option>
+                    <option value="map">Global Map (Choropleth)</option>
+                    <option value="line">Line Chart (Trends)</option>
+                    <option value="bar">Bar Chart (Ranking)</option>
+                    <option value="multimetric">Multi-Metric (Parallel)</option>
+                </select>
+                <!-- Map Projection Toggle (Hidden unless Map selected) -->
+                <div id="mapToggleContainer" class="toggle-container hidden" style="margin-top:8px;">
+                    <label class="toggle-label">
+                        <span>2D</span>
+                        <input type="checkbox" id="mapProjectionToggle">
+                        <span class="slider-round"></span>
+                        <span>3D</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-block">
+                <label>Vertical Axis (Y)</label>
+                <select id="yAxisSelect" class="dropdown">
+                    <option value="GDP">GDP per capita</option>
+                    <option value="LifeExpectancy" selected>Life Expectancy</option>
+                    <option value="Literacy">Literacy Rate</option>
+                    <option value="Electricity">Electricity Access</option>
+                    <option value="Population">Population</option>
+                </select>
+            </div>
+
+            <div class="control-block">
+                <label>Horizontal Axis (X)</label>
+                <select id="xAxisSelect" class="dropdown">
+                    <option value="GDP" selected>GDP per capita</option>
+                    <option value="LifeExpectancy">Life Expectancy</option>
+                    <option value="Literacy">Literacy Rate</option>
+                    <option value="Electricity">Electricity Access</option>
+                    <option value="Population">Population</option>
+                </select>
+            </div>
+
+            <div class="control-block">
+                <label>Bubble Size</label>
+                <select id="sizeSelect" class="dropdown">
+                    <option value="Population" selected>Population</option>
+                    <option value="GDP">GDP</option>
+                    <option value="Fixed">Uniform</option>
+                </select>
+            </div>
+
+            <hr>
+
+            <!-- Filter Tabs -->
+            <div class="control-block grow">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="regions">Regions</button>
+                    <button class="tab-btn" data-tab="countries">Countries</button>
+                </div>
+
+                <input type="text" id="countrySearch" placeholder="Filter countries..." class="search-box">
+
+                <div id="regionFilters" class="filter-list">
+                    <!-- JS -->
+                </div>
+                <div id="countryList" class="filter-list hidden">
+                    <!-- JS -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Viz -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="stat">
+                    <span>World Population</span>
+                    <strong id="metricPop">--</strong>
+                </div>
+                <div class="stat">
+                    <span>World GDP</span>
+                    <strong id="metricGDP">--</strong>
+                </div>
+                <div class="stat">
+                    <span>Avg GDP/Capita</span>
+                    <strong id="metricGDPPC">--</strong>
+                </div>
+                <div class="stat">
+                    <span>Avg Life Exp</span>
+                    <strong id="metricLifeExp">--</strong>
+                </div>
+                <div class="stat">
+                    <span>Avg Literacy</span>
+                    <strong id="metricLit">--</strong>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <div id="chart"></div>
+
+                <!-- Dynamic Analysis Panel -->
+                <div id="analysis-panel" class="analysis-card">
+                    <h3><span class="icon">💡</span> AI Analysis</h3>
+                    <p id="analysis-text">Loading insights...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Data Assistant Chatbot -->
+    <div id="chatbot-widget" class="chatbot-container collapsed">
+        <div class="chat-header" id="chat-header">
+            <span>🤖 Data Assistant</span>
+            <button id="chat-toggle">▲</button>
+        </div>
+        <div class="chat-body">
+            <div id="chat-messages" class="messages-area">
+                <div class="msg bot">Hello! I can help you analyze this data. Ask me things like "GDP of China" or
+                    "Analysis".</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask a question...">
+                <button id="chat-send">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Floating Tooltip -->
+    <div id="custom-tooltip" class="custom-tooltip hidden"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

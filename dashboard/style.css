@@ -1,0 +1,820 @@
+/* Dark Minimalist OWID-Inspired Theme */
+:root {
+    --bg-main: #0E0E0E;
+    --bg-sidebar: #121212;
+    /* Slightly lighter for separation */
+    --bg-card: #141414;
+    --text-primary: #E0E0E0;
+    --text-secondary: #A0A0A0;
+    --text-muted: #666666;
+    --accent: #BB86FC;
+    /* Soft Purple accent */
+    --accent-hover: #9955E8;
+    --border: #333333;
+    --grid-line: #2C2C2C;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+    /* Scrollbar */
+    --scroll-bg: #121212;
+    --scroll-thumb: #333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 14px;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 320px;
+    /* Spacious width */
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 24px;
+    z-index: 20;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.branding h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.branding p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0;
+}
+
+/* Controls */
+.control-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-block label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+.dropdown,
+.search-box {
+    background-color: #1E1E1E;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+}
+
+.dropdown:focus,
+.search-box:focus {
+    border-color: var(--text-secondary);
+    /* Subtle focus */
+}
+
+/* Timeline */
+.timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-play {
+    background: var(--text-primary);
+    /* High contrast play button */
+    color: var(--bg-main);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+}
+
+.btn-play:hover {
+    opacity: 0.9;
+}
+
+.slider-wrap {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.slider-wrap label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+.slider-wrap strong {
+    color: var(--text-primary);
+}
+
+.slider {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--bg-main);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 8px 0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--text-primary);
+}
+
+/* Filter List */
+.grow {
+    flex-grow: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 8px;
+    margin-top: 10px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: background 0.1s;
+}
+
+.checkbox-item:hover {
+    background-color: #1E1E1E;
+    color: var(--text-primary);
+}
+
+.checkbox-item.selected {
+    background-color: #1E1E1E;
+    color: var(--text-primary);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--text-primary);
+    width: 14px;
+    height: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    background-color: var(--bg-main);
+    overflow-y: auto;
+    /* Allow scroll if analysis gets long */
+}
+
+.top-bar {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 24px;
+    align-items: flex-end;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.stat strong {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    font-weight: 400;
+    /* Minimalist */
+}
+
+.stat.info {
+    margin-left: auto;
+    text-align: right;
+}
+
+.chart-wrapper {
+    flex-grow: 1;
+    width: 100%;
+    min-height: 500px;
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    background: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+}
+
+#chart {
+    width: 100%;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+/* --- Analysis Panel --- */
+.analysis-card {
+    margin-top: 15px;
+    padding: 15px 20px;
+    background: #1A1A1A;
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.analysis-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.analysis-card p {
+    margin: 0;
+    color: #CCC;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* --- Landing Page --- */
+.landing-container {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+    text-align: center;
+    color: #FFF;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+}
+
+.landing-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.landing-content .subtitle {
+    font-size: 1.2rem;
+    color: #888;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.landing-content .description {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    background: var(--text-primary);
+    color: #000;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 0;
+}
+
+.btn-text:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* --- Chatbot Widget --- */
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: #1E1E1E;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 500;
+    transition: height 0.3s ease, transform 0.3s ease;
+    overflow: hidden;
+}
+
+.chatbot-container.collapsed {
+    height: 50px;
+    cursor: pointer;
+}
+
+.chat-header {
+    padding: 15px;
+    background: #252525;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.chat-toggle {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+}
+
+.chat-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.messages-area {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.msg.bot {
+    background: #333;
+    color: #EEE;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.msg.user {
+    background: var(--text-primary);
+    color: #000;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid #333;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-area input {
+    flex-grow: 1;
+    background: #2A2A2A;
+    border: 1px solid #444;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    outline: none;
+}
+
+.chat-input-area button {
+    background: var(--text-primary);
+    color: black;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scroll-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* Plotly overrides usually handled in JS layout, but ensuring container is clean */
+.js-plotly-plot .plotly .modebar {
+    opacity: 0.1;
+    transition: opacity 0.2s;
+}
+
+.js-plotly-plot .plotly .modebar:hover {
+    opacity: 1;
+}
+
+/* --- Story Mode --- */
+.story-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(14, 14, 14, 0.95);
+    border: 1px solid var(--accent);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.story-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+}
+
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.story-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.story-progress {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: bold;
+}
+
+#story-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #DDD;
+    margin-bottom: 25px;
+}
+
+.story-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-story {
+    background: var(--text-primary);
+    color: #000;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-story:hover {
+    transform: scale(1.05);
+}
+
+.btn-story:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 15px;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.landing-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* In Story Mode, hide Sidebar to focus attention */
+body.story-mode .sidebar {
+    display: none;
+}
+
+body.story-mode .top-bar {
+    display: none;
+}
+
+body.story-mode #chatbot-widget {
+    display: none;
+}
+
+body.story-mode #analysis-panel {
+    display: none;
+}
+
+body.story-mode .chart-wrapper {
+    border: none;
+}
+
+/* Cleaner look */
+
+/* --- Custom Tooltip --- */
+.custom-tooltip {
+    position: absolute;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    pointer-events: none;
+    /* Let mouse pass through */
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    font-size: 0.9rem;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.1s ease;
+    transform: translate(15px, 15px);
+    /* Offset from cursor */
+    min-width: 150px;
+}
+
+.custom-tooltip.hidden {
+    opacity: 0;
+}
+
+.tooltip-title {
+    font-weight: bold;
+    color: #FFF;
+    margin-bottom: 4px;
+    font-size: 1rem;
+    border-bottom: 1px solid #444;
+    padding-bottom: 4px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 2px;
+}
+
+.tooltip-label {
+    color: #AAA;
+}
+
+.tooltip-val {
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.tooltip-val.highlight {
+    color: var(--accent);
+}
+
+/* --- Map Toggle Switch --- */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a1a1a;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #888;
+}
+
+.toggle-label input {
+    display: none;
+}
+
+.slider-round {
+    position: relative;
+    width: 36px;
+    height: 18px;
+    background-color: #333;
+    border-radius: 20px;
+    transition: .4s;
+    display: block;
+}
+
+.slider-round:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+input:checked+.slider-round {
+    background-color: var(--accent);
+}
+
+input:checked+.slider-round:before {
+    transform: translateX(18px);
+}
+
+/* --- Draggable Chatbot --- */
+.chatbot-container {
+    /* Existing styles preserved, just ensuring positioning */
+    cursor: auto;
+}
+
+.chat-header {
+    cursor: grab;
+    /* Show move cursor */
+}
+
+.chat-header:active {
+    cursor: grabbing;
+}
